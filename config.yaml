@@ -1,0 +1,49 @@
+global:
+  max_total_deployed_usd: 2000
+  max_per_pool_usd: 1000
+  min_per_pool_usd: 200
+  max_pools: 5
+  gas_reserve_usd: 200
+
+scoring:
+  min_volume_24h_usd: 5000
+  min_tvl_usd: 10000
+  max_tvl_usd: 5000000
+  min_spread_bps: 30
+  weights:
+    fee_revenue: 0.30
+    spread: 0.25
+    competition: 0.20
+    consistency: 0.15
+    gas_ratio: 0.10
+
+rebalance:
+  max_interval_minutes: 10
+  min_swap_value_usd: 10
+  range_sigma: 1.5
+  volatility_window_hours: 24
+
+risk:
+  max_loss_per_cycle_usd: 50
+  max_loss_per_day_usd: 100
+  max_loss_cumulative_pct: 15
+  kill_all_loss_pct: 20
+  max_gas_gwei: 50
+  stale_pool_exit_hours: 72
+  min_profit_per_day_usd: 1
+  min_profit_grace_days: 3
+
+chains:
+  base:
+    chain_id: 8453
+    dex_protocols: ["aerodrome-slipstream", "uniswap-v3"]
+  arbitrum:
+    chain_id: 42161
+    dex_protocols: ["uniswap-v3", "camelot-v3"]
+  polygon:
+    chain_id: 137
+    dex_protocols: ["uniswap-v3", "quickswap-v3"]
+
+scanner:
+  poll_interval_minutes: 60
+  top_pools_to_evaluate: 50
